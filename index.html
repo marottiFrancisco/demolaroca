@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Roca · Imprenta & Librería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c: #00AEEF;
+      --m: #EC008C;
+      --y: #FFF200;
+      --k: #111111;
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #161616;
+      --border: #1e1e1e;
+      --text: #e8e8e8;
+      --muted: #555;
+      --faint: #222;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* CMYK BAR */
+    .cmyk-bar { display: flex; height: 4px; width: 100%; position: sticky; top: 0; z-index: 200; }
+    .cmyk-bar span { flex: 1; }
+
+    /* TOPBAR */
+    .topbar { background: #000; padding: 7px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .topbar-left { display: flex; gap: 20px; align-items: center; }
+    .topbar a { color: var(--muted); font-size: 11px; text-decoration: none; font-family: 'DM Mono', monospace; letter-spacing: 0.3px; transition: color 0.2s; }
+    .topbar a:hover { color: var(--text); }
+    .topbar-right { display: flex; gap: 16px; }
+    .topbar-right a { color: var(--muted); font-size: 11px; font-family: 'DM Mono', monospace; }
+
+    /* NAVBAR */
+    .navbar { background: var(--bg2); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 68px; border-bottom: 1px solid var(--border); position: sticky; top: 4px; z-index: 100; }
+    .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; }
+    .logo-mark { display: flex; gap: 3px; align-items: center; }
+    .logo-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .logo-text-wrap { display: flex; flex-direction: column; }
+    .logo-name { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: white; letter-spacing: 2px; line-height: 1; }
+    .logo-tagline { font-size: 9px; color: var(--muted); letter-spacing: 4px; text-transform: uppercase; font-family: 'DM Mono', monospace; }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: 13px; text-decoration: none; font-weight: 400; transition: color 0.2s; letter-spacing: 0.3px; position: relative; padding-bottom: 2px; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--c); transition: width 0.2s; }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active-c { color: var(--c); }
+    .nav-links a.active-c::after { width: 100%; }
+    .nav-links a.active-m { color: var(--m); }
+    .nav-links a.active-m::after { background: var(--m); width: 100%; }
+    .cart-pill { background: var(--c); color: #000; font-size: 12px; padding: 7px 16px; border-radius: 20px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; font-family: 'DM Mono', monospace; }
+    .cart-pill:hover { opacity: 0.85; }
+
+    /* ===================== HOME PAGE ===================== */
+    .hero { background: var(--bg); min-height: 88vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 40px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -200px; left: -200px; width: 600px; height: 600px; background: radial-gradient(circle, #00AEEF08 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -200px; right: -200px; width: 500px; height: 500px; background: radial-gradient(circle, #EC008C06 0%, transparent 70%); pointer-events: none; }
+    .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 24px; border: 1px solid var(--faint); padding: 5px 16px; border-radius: 20px; display: inline-block; }
+    .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 8vw, 96px); color: white; line-height: 0.95; letter-spacing: 2px; margin-bottom: 20px; }
+    .hero h1 .line-c { color: var(--c); }
+    .hero h1 .line-m { color: var(--m); }
+    .hero h1 .line-y { color: var(--y); }
+    .hero-sub { font-size: 15px; color: var(--muted); max-width: 420px; line-height: 1.7; margin-bottom: 52px; }
+    .hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 620px; width: 100%; }
+    .hero-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 36px 28px; cursor: pointer; text-align: left; transition: all 0.3s; position: relative; overflow: hidden; }
+    .hero-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; transition: opacity 0.3s; opacity: 0; }
+    .hero-card.lib::before { background: var(--c); }
+    .hero-card.imp::before { background: var(--m); }
+    .hero-card:hover { transform: translateY(-4px); }
+    .hero-card.lib:hover { border-color: #00AEEF33; box-shadow: 0 20px 60px #00AEEF0d; }
+    .hero-card.lib:hover::before { opacity: 1; }
+    .hero-card.imp:hover { border-color: #EC008C33; box-shadow: 0 20px 60px #EC008C0d; }
+    .hero-card.imp:hover::before { opacity: 1; }
+    .hero-card-icon { font-size: 42px; margin-bottom: 16px; display: block; }
+    .hero-card h2 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: white; letter-spacing: 1px; margin-bottom: 8px; }
+    .hero-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .hero-card-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 7px 16px; border-radius: 20px; font-weight: 600; font-family: 'DM Mono', monospace; transition: opacity 0.2s; }
+    .hero-card-btn:hover { opacity: 0.85; }
+    .btn-c { background: var(--c); color: #000; }
+    .btn-m { background: var(--m); color: white; }
+
+    /* FEATURES STRIP */
+    .features { background: #000; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); }
+    .feature { padding: 20px 24px; text-align: center; border-right: 1px solid var(--border); }
+    .feature:last-child { border-right: none; }
+    .feature-icon { font-size: 20px; margin-bottom: 8px; }
+    .feature-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .feature-text { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+    /* SECTION */
+    .section { padding: 52px 40px; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; }
+    .section-head-left h2 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: white; letter-spacing: 1px; line-height: 1; }
+    .section-head-left p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .section-head-right a { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; transition: color 0.2s; }
+    .section-head-right a:hover { color: var(--text); }
+    .accent-bar { width: 40px; height: 3px; border-radius: 2px; margin-bottom: 28px; }
+
+    /* PRODUCTS GRID HOME */
+    .home-products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .product-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: all 0.2s; cursor: pointer; }
+    .product-card:hover { border-color: #00AEEF22; transform: translateY(-2px); }
+    .product-thumb { height: 100px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 34px; position: relative; }
+    .product-badge { position: absolute; top: 8px; left: 8px; font-size: 9px; padding: 3px 8px; border-radius: 10px; font-weight: 600; font-family: 'DM Mono', monospace; letter-spacing: 0.5px; }
+    .badge-oferta { background: var(--m); color: white; }
+    .badge-nuevo { background: var(--c); color: #000; }
+    .product-body { padding: 12px 14px; }
+    .product-cat { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-family: 'DM Mono', monospace; margin-bottom: 4px; }
+    .product-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+    .product-foot { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 15px; color: var(--c); font-weight: 600; font-family: 'DM Mono', monospace; }
+    .add-btn { background: var(--c); color: #000; font-size: 11px; padding: 5px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; border: none; }
+    .add-btn:hover { opacity: 0.8; }
+
+    /* SERVICES GRID HOME */
+    .home-services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .service-card-home { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; transition: all 0.2s; }
+    .service-card-home:hover { border-color: #EC008C22; transform: translateY(-2px); }
+    .service-icon-home { font-size: 28px; margin-bottom: 10px; }
+    .service-name-home { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 10px; }
+    .wa-btn { display: inline-flex; align-items: center; gap: 5px; background: #25D366; color: white; font-size: 11px; padding: 6px 14px; border-radius: 20px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; border: none; }
+    .wa-btn:hover { opacity: 0.85; }
+
+    /* BANNER */
+    .payment-banner { background: var(--bg3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 40px; display: flex; align-items: center; justify-content: space-between; }
+    .payment-banner-text h3 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: white; letter-spacing: 1px; }
+    .payment-banner-text p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .payment-icons { display: flex; gap: 10px; align-items: center; }
+    .payment-pill { border: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 6px 14px; border-radius: 20px; font-family: 'DM Mono', monospace; }
+    .payment-pill.highlight { border-color: #FFF20044; color: var(--y); }
+
+    /* FOOTER */
+    footer { background: #000; border-top: 1px solid var(--border); padding: 40px 40px 20px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+    .footer-brand .logo-name { font-size: 32px; }
+    .footer-brand p { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.7; max-width: 220px; }
+    .footer-col h4 { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 3px; font-family: 'DM Mono', monospace; margin-bottom: 14px; }
+    .footer-col a, .footer-col p { font-size: 12px; color: #333; text-decoration: none; display: block; margin-bottom: 8px; transition: color 0.2s; line-height: 1.6; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 16px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-bottom p { font-size: 11px; color: #2a2a2a; font-family: 'DM Mono', monospace; }
+    .cmyk-dots { display: flex; gap: 5px; }
+    .cdot { width: 7px; height: 7px; border-radius: 50%; }
+
+    /* ===================== LIBRERÍA PAGE ===================== */
+    .lib-hero { background: #000; padding: 40px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+    .lib-hero::after { content: ''; position: absolute; right: -100px; top: -100px; width: 400px; height: 400px; background: radial-gradient(circle, #00AEEF08 0%, transparent 70%); pointer-events: none; }
+    .lib-hero-text h1 { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: white; letter-spacing: 2px; line-height: 1; margin-bottom: 8px; }
+    .lib-hero-text h1 span { color: var(--c); }
+    .lib-hero-text p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .lib-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lib-badge { border: 1px solid #00AEEF33; color: var(--c); font-size: 11px; padding: 5px 12px; border-radius: 20px; font-family: 'DM Mono', monospace; }
+    .lib-badge.plain { border-color: var(--border); color: var(--muted); }
+    .lib-hero-icon { font-size: 80px; opacity: 0.25; }
+    .lib-filters { background: var(--bg3); padding: 12px 40px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+    .filter-btn { background: var(--bg2); border: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 6px 16px; border-radius: 20px; cursor: pointer; transition: all 0.2s; font-family: 'DM Mono', monospace; }
+    .filter-btn.active, .filter-btn:hover { background: var(--c); border-color: var(--c); color: #000; font-weight: 600; }
+    .lib-main { display: grid; grid-template-columns: 200px 1fr; min-height: 600px; }
+    .lib-sidebar { padding: 24px 20px; border-right: 1px solid var(--border); background: var(--bg); }
+    .lib-sidebar h3 { font-size: 9px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; font-family: 'DM Mono', monospace; }
+    .sidebar-section { margin-bottom: 24px; }
+    .sidebar-item { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; color: #666; cursor: pointer; }
+    .sidebar-item input[type=checkbox] { accent-color: var(--c); }
+    .price-inputs { display: flex; gap: 6px; margin-top: 8px; }
+    .price-inputs input { width: 100%; font-size: 11px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg3); color: var(--muted); font-family: 'DM Mono', monospace; }
+    .lib-products { padding: 24px 28px; }
+    .lib-products-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .lib-products-header span { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .lib-products-header select { font-size: 12px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg3); color: var(--muted); }
+    .lib-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .pagination { display: flex; gap: 6px; justify-content: center; margin-top: 28px; }
+    .page-btn { width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); cursor: pointer; font-family: 'DM Mono', monospace; transition: all 0.2s; }
+    .page-btn.active { background: var(--c); border-color: var(--c); color: #000; font-weight: 600; }
+    .page-btn:hover:not(.active) { border-color: #00AEEF44; color: var(--c); }
+    .shipping-strip { background: var(--bg3); border-top: 1px solid var(--border); padding: 12px 40px; display: flex; align-items: center; gap: 10px; }
+    .shipping-strip span { font-size: 12px; color: #25D366; font-family: 'DM Mono', monospace; }
+
+    /* ===================== IMPRENTA PAGE ===================== */
+    .imp-hero { background: #000; padding: 40px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+    .imp-hero::after { content: ''; position: absolute; right: -100px; bottom: -100px; width: 400px; height: 400px; background: radial-gradient(circle, #EC008C06 0%, transparent 70%); pointer-events: none; }
+    .imp-hero-text h1 { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: white; letter-spacing: 2px; line-height: 1; margin-bottom: 8px; }
+    .imp-hero-text h1 span { color: var(--m); }
+    .imp-hero-text p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .imp-badge { border: 1px solid #EC008C44; color: var(--m); font-size: 12px; padding: 7px 16px; border-radius: 20px; display: inline-block; font-family: 'DM Mono', monospace; }
+    .imp-hero-icon { font-size: 80px; opacity: 0.2; }
+    .how-strip { background: var(--bg3); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); }
+    .how-step { padding: 20px 28px; display: flex; align-items: center; gap: 14px; border-right: 1px solid var(--border); }
+    .how-step:last-child { border-right: none; }
+    .how-num { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; color: #000; font-family: 'DM Mono', monospace; }
+    .how-text h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .how-text p { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .imp-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .imp-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: all 0.2s; }
+    .imp-card:hover { border-color: #EC008C33; transform: translateY(-3px); box-shadow: 0 16px 40px #EC008C08; }
+    .imp-card-img { height: 90px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 36px; }
+    .imp-card-body { padding: 14px 16px; }
+    .imp-card-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .imp-card-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+    .imp-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; }
+    .imp-tag { background: var(--bg3); border: 1px solid var(--border); color: var(--muted); font-size: 10px; padding: 2px 8px; border-radius: 10px; font-family: 'DM Mono', monospace; }
+    .imp-cta { background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; margin: 0 40px 32px; }
+    .imp-cta-text h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: white; letter-spacing: 1px; }
+    .imp-cta-text p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .imp-cta-btns { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+    .btn-wa { background: #25D366; color: white; font-size: 13px; padding: 10px 22px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; transition: opacity 0.2s; }
+    .btn-wa:hover { opacity: 0.85; }
+    .btn-mail { border: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 9px 22px; border-radius: 8px; cursor: pointer; background: none; font-family: 'DM Mono', monospace; transition: all 0.2s; }
+    .btn-mail:hover { border-color: var(--muted); color: var(--text); }
+    .imp-info-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 40px 40px; }
+    .imp-info-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+    .imp-info-icon { font-size: 24px; margin-bottom: 10px; }
+    .imp-info-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .imp-info-text { font-size: 12px; color: var(--muted); line-height: 1.6; font-family: 'DM Mono', monospace; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .page.active .hero-eyebrow { animation: fadeUp 0.4s ease both; }
+    .page.active .hero h1 { animation: fadeUp 0.5s ease 0.1s both; }
+    .page.active .hero-sub { animation: fadeUp 0.5s ease 0.2s both; }
+    .page.active .hero-cards { animation: fadeUp 0.5s ease 0.3s both; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .topbar, .payment-banner { display: none; }
+      .navbar { padding: 0 20px; }
+      .hero { padding: 40px 20px; }
+      .hero h1 { font-size: 48px; }
+      .hero-cards { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .home-products, .home-services { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 36px 20px; }
+      .lib-main { grid-template-columns: 1fr; }
+      .lib-sidebar { display: none; }
+      .lib-grid { grid-template-columns: repeat(2, 1fr); }
+      .imp-services-grid { grid-template-columns: repeat(2, 1fr); }
+      .imp-cta { flex-direction: column; gap: 16px; text-align: center; }
+      .imp-cta-btns { align-items: center; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .lib-hero, .imp-hero { flex-direction: column; gap: 20px; padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CMYK BAR (global) -->
+<div class="cmyk-bar">
+  <span style="background:#00AEEF;"></span>
+  <span style="background:#EC008C;"></span>
+  <span style="background:#FFF200;"></span>
+  <span style="background:#111;"></span>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="tel:01163794345">📞 (011) 6379-4345</a>
+    <a href="mailto:impresioneslaroca@hotmail.com">impresioneslaroca@hotmail.com</a>
+  </div>
+  <div class="topbar-right">
+    <a href="#">Lunes–Viernes 9–20hs · Sábados 10–17hs</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="logo" onclick="showPage('home')">
+    <div class="logo-mark">
+      <div class="logo-dot" style="background:#00AEEF;"></div>
+      <div class="logo-dot" style="background:#EC008C;"></div>
+      <div class="logo-dot" style="background:#FFF200;"></div>
+    </div>
+    <div class="logo-text-wrap">
+      <span class="logo-name">La Roca</span>
+      <span class="logo-tagline">Imprenta & Librería</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#" id="nav-home" class="active-c" onclick="showPage('home'); return false;">Inicio</a>
+    <a href="#" id="nav-lib" onclick="showPage('libreria'); return false;">Librería</a>
+    <a href="#" id="nav-imp" onclick="showPage('imprenta'); return false;">Imprenta</a>
+    <a href="#">Contacto</a>
+    <div class="cart-pill" onclick="showPage('libreria')">🛒 Carrito (0)</div>
+  </div>
+</nav>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-eyebrow">Buenos Aires · 3 Sucursales · Desde 2009</div>
+    <h1>
+      <div>TODO LO QUE</div>
+      <div class="line-c">IMPRIMÍS,</div>
+      <div class="line-m">TODO LO QUE</div>
+      <div class="line-y">ESCRIBÍS</div>
+    </h1>
+    <p class="hero-sub">Imprenta profesional y librería completa. Fotocopias, tarjetas, útiles escolares y mucho más — todo en un solo lugar.</p>
+    <div class="hero-cards">
+      <div class="hero-card lib" onclick="showPage('libreria')">
+        <span class="hero-card-icon">📚</span>
+        <h2>Librería</h2>
+        <p>Libros, útiles y artículos escolares con envío a todo el país por Correo Argentino.</p>
+        <div class="hero-card-btn btn-c">Ir a la tienda →</div>
+      </div>
+      <div class="hero-card imp" onclick="showPage('imprenta')">
+        <span class="hero-card-icon">🖨️</span>
+        <h2>Imprenta</h2>
+        <p>Fotocopias, tarjetas, plotter, laminados. Entrega en 24 horas en CABA.</p>
+        <div class="hero-card-btn btn-m">Ver servicios →</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-title">Envío nacional</div>
+      <div class="feature-text">Correo Argentino</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⏱️</div>
+      <div class="feature-title">Entrega en 24hs</div>
+      <div class="feature-text">Imprenta CABA</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💳</div>
+      <div class="feature-title">Múltiples pagos</div>
+      <div class="feature-text">MP · Transferencia · Efectivo</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">WhatsApp</div>
+      <div class="feature-text">Respuesta inmediata</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-head-left">
+        <h2>Librería — Destacados</h2>
+        <p>Los más vendidos de esta semana</p>
+      </div>
+      <div class="section-head-right"><a href="#" onclick="showPage('libreria'); return false;">Ver todo →</a></div>
+    </div>
+    <div class="accent-bar" style="background:var(--c);"></div>
+    <div class="home-products">
+      <div class="product-card">
+        <div class="product-thumb">📒<div class="product-badge badge-oferta">OFERTA</div></div>
+        <div class="product-body">
+          <div class="product-cat">Carpetas</div>
+          <div class="product-name">Carpeta N°3 con elástico</div>
+          <div class="product-foot"><div class="product-price">$2.500</div><button class="add-btn">+ Carrito</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">✏️</div>
+        <div class="product-body">
+          <div class="product-cat">Útiles</div>
+          <div class="product-name">Set lápices x12 colores</div>
+          <div class="product-foot"><div class="product-price">$1.800</div><button class="add-btn">+ Carrito</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">📐<div class="product-badge badge-nuevo">NUEVO</div></div>
+        <div class="product-body">
+          <div class="product-cat">Útiles</div>
+          <div class="product-name">Regla 30cm transparente</div>
+          <div class="product-foot"><div class="product-price">$950</div><button class="add-btn">+ Carrito</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb">🎨</div>
+        <div class="product-body">
+          <div class="product-cat">Arte</div>
+          <div class="product-name">Témperas escolares x6</div>
+          <div class="product-foot"><div class="product-price">$2.100</div><button class="add-btn">+ Carrito</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-head">
+      <div class="section-head-left">
+        <h2>Imprenta — Servicios</h2>
+        <p>Consultá por WhatsApp y recibí tu presupuesto</p>
+      </div>
+      <div class="section-head-right"><a href="#" onclick="showPage('imprenta'); return false;">Ver todo →</a></div>
+    </div>
+    <div class="accent-bar" style="background:var(--m);"></div>
+    <div class="home-services">
+      <div class="service-card-home">
+        <div class="service-icon-home">📄</div>
+        <div class="service-name-home">Fotocopias</div>
+        <button class="wa-btn">💬 Consultar</button>
+      </div>
+      <div class="service-card-home">
+        <div class="service-icon-home">🪪</div>
+        <div class="service-name-home">Tarjetas</div>
+        <button class="wa-btn">💬 Consultar</button>
+      </div>
+      <div class="service-card-home">
+        <div class="service-icon-home">🖼️</div>
+        <div class="service-name-home">Plotter</div>
+        <button class="wa-btn">💬 Consultar</button>
+      </div>
+      <div class="service-card-home">
+        <div class="service-icon-home">✨</div>
+        <div class="service-name-home">Laminados</div>
+        <button class="wa-btn">💬 Consultar</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="payment-banner">
+    <div class="payment-banner-text">
+      <h3>Medios de pago disponibles</h3>
+      <p>Comprá como más te convenga — online o en local</p>
+    </div>
+    <div class="payment-icons">
+      <div class="payment-pill highlight">Mercado Pago</div>
+      <div class="payment-pill">Transferencia</div>
+      <div class="payment-pill">Efectivo</div>
+      <div class="payment-pill">Cuotas</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-name">La Roca</div>
+        <p>Imprenta y librería con más de 15 años en Buenos Aires. Calidad, rapidez y atención personalizada.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sucursales</h4>
+        <p>Terrero 16 · CABA</p>
+        <p>Rivera Indarte 70 · CABA</p>
+        <p>Av. Rivadavia 6385 · CABA</p>
+      </div>
+      <div class="footer-col">
+        <h4>WhatsApp</h4>
+        <a href="#">11-6606-7511</a>
+        <a href="#">11-3043-1614</a>
+        <a href="#">11-3414-3010</a>
+      </div>
+      <div class="footer-col">
+        <h4>Seguinos</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">X (Twitter)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 La Roca · Imprenta & Librería · Buenos Aires</p>
+      <div class="cmyk-dots">
+        <div class="cdot" style="background:#00AEEF;"></div>
+        <div class="cdot" style="background:#EC008C;"></div>
+        <div class="cdot" style="background:#FFF200;"></div>
+        <div class="cdot" style="background:#333;"></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== LIBRERÍA PAGE ======================== -->
+<div class="page" id="page-libreria">
+
+  <div class="cmyk-bar" style="position:relative; top:0;">
+    <span style="background:#00AEEF; flex:1;"></span>
+    <span style="background:#EC008C; flex:1;"></span>
+    <span style="background:#FFF200; flex:1;"></span>
+    <span style="background:#111; flex:1;"></span>
+  </div>
+
+  <div class="lib-hero">
+    <div class="lib-hero-text">
+      <h1>Librería <span>La Roca</span></h1>
+      <p>Útiles, libros y artículos escolares · Envío a todo el país</p>
+      <div class="lib-badges">
+        <div class="lib-badge">📦 Correo Argentino</div>
+        <div class="lib-badge plain">🏪 Retiro en local</div>
+        <div class="lib-badge plain">💳 Cuotas con MP</div>
+      </div>
+    </div>
+    <div class="lib-hero-icon">📚</div>
+  </div>
+
+  <div class="lib-filters">
+    <div class="filter-btn active">Todos</div>
+    <div class="filter-btn">Útiles escolares</div>
+    <div class="filter-btn">Libros</div>
+    <div class="filter-btn">Arte y dibujo</div>
+    <div class="filter-btn">Carpetas</div>
+    <div class="filter-btn">Papelería</div>
+    <div class="filter-btn">Ofertas</div>
+  </div>
+
+  <div class="lib-main">
+    <div class="lib-sidebar">
+      <div class="sidebar-section">
+        <h3>Categorías</h3>
+        <div class="sidebar-item"><input type="checkbox" checked> Útiles escolares</div>
+        <div class="sidebar-item"><input type="checkbox"> Libros</div>
+        <div class="sidebar-item"><input type="checkbox"> Arte y dibujo</div>
+        <div class="sidebar-item"><input type="checkbox"> Carpetas</div>
+        <div class="sidebar-item"><input type="checkbox"> Papelería</div>
+      </div>
+      <div class="sidebar-section">
+        <h3>Precio</h3>
+        <div class="price-inputs">
+          <input type="text" value="$0">
+          <input type="text" value="$5000">
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <h3>Envío</h3>
+        <div class="sidebar-item"><input type="checkbox" checked> Correo Argentino</div>
+        <div class="sidebar-item"><input type="checkbox" checked> Retiro en local</div>
+      </div>
+    </div>
+
+    <div class="lib-products">
+      <div class="lib-products-header">
+        <span>Mostrando 12 de 180 productos</span>
+        <select><option>Más vendidos</option><option>Menor precio</option><option>Mayor precio</option><option>Novedades</option></select>
+      </div>
+      <div class="lib-grid">
+        <div class="product-card">
+          <div class="product-thumb">📒<div class="product-badge badge-oferta">OFERTA</div></div>
+          <div class="product-body">
+            <div class="product-cat">Carpetas</div>
+            <div class="product-name">Carpeta N°3 con elástico</div>
+            <div class="product-foot"><div class="product-price">$2.500</div><button class="add-btn">+ Carrito</button></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">✏️</div>
+          <div class="product-body">
+            <div class="product-cat">Útiles</div>
+            <div class="product-name">Set lápices x12 colores</div>
+            <div class="product-foot"><div class="product-price">$1.800</div><button class="add-btn">+ Carrito</button></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">📐<div class="product-badge badge-nuevo">NUEVO</div></div>
+          <div class="product-body">
+            <div class="product-cat">Útiles</div>
+            <div class="product-name">Regla 30cm transparente</div>
+            <div class="product-foot"><div class="product-price">$950</div><button class="add-btn">+ Carrito</button></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">📔</div>
+          <div class="product-body">
+            <div class="product-cat">Libros</div>
+            <div class="product-name">Cuaderno tapa dura A4</div>
+            <div class="product-foot"><div class="product-price">$3.200</div><button class="add-btn">+ Carrito</button></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">🖊️</div>
+          <div class="product-body">
+            <div class="product-cat">Útiles</div>
+            <div class="product-name">Lapicera azul x10 unidades</div>
+            <div class="product-foot"><div class="product-price">$1.200</div><button class="add-btn">+ Carrito</button></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">🎨</div>
+          <div class="product-body">
+            <div class="product-cat">Arte</div>
+            <div class="product-name">Témperas escolares x6</div>
+            <div class="product-foot"><div class="product-price">$2.100</div><button class="add-btn">+ Carrito</button></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">📏<div class="product-badge badge-oferta">OFERTA</div></div>
+          <div class="product-body">
+            <div class="product-cat">Útiles</div>
+            <div class="product-name">Escuadra + cartabón set</div>
+            <div class="product-foot"><div class="product-price">$1.400</div><button class="add-btn">+ Carrito</button></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">🖌️</div>
+          <div class="product-body">
+            <div class="product-cat">Arte</div>
+            <div class="product-name">Pinceles escolares x5</div>
+            <div class="product-foot"><div class="product-price">$1.600</div><button class="add-btn">+ Carrito</button></div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-thumb">📝</div>
+          <div class="product-body">
+            <div class="product-cat">Papelería</div>
+            <div class="product-name">Block de hojas A4 x100</div>
+            <div class="product-foot"><div class="product-price">$2.800</div><button class="add-btn">+ Carrito</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="pagination">
+        <div class="page-btn active">1</div>
+        <div class="page-btn">2</div>
+        <div class="page-btn">3</div>
+        <div class="page-btn">4</div>
+        <div class="page-btn">→</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shipping-strip">
+    <span>🚚 Envíos a todo el país por Correo Argentino · Calculá el costo al finalizar tu compra</span>
+  </div>
+
+  <footer>
+    <div class="footer-bottom">
+      <p>© 2026 La Roca · Librería e Imprenta · Buenos Aires</p>
+      <div class="cmyk-dots">
+        <div class="cdot" style="background:#00AEEF;"></div>
+        <div class="cdot" style="background:#EC008C;"></div>
+        <div class="cdot" style="background:#FFF200;"></div>
+        <div class="cdot" style="background:#333;"></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================== IMPRENTA PAGE ======================== -->
+<div class="page" id="page-imprenta">
+
+  <div class="cmyk-bar" style="position:relative; top:0;">
+    <span style="background:#00AEEF; flex:1;"></span>
+    <span style="background:#EC008C; flex:1;"></span>
+    <span style="background:#FFF200; flex:1;"></span>
+    <span style="background:#111; flex:1;"></span>
+  </div>
+
+  <div class="imp-hero">
+    <div class="imp-hero-text">
+      <h1>Imprenta <span>La Roca</span></h1>
+      <p>Fotocopias, tarjetas, plotter, laminados y mucho más. Entrega en 24hs en CABA.</p>
+      <div class="imp-badge">💬 Todos los pedidos se gestionan por WhatsApp</div>
+    </div>
+    <div class="imp-hero-icon">🖨️</div>
+  </div>
+
+  <div class="how-strip">
+    <div class="how-step">
+      <div class="how-num" style="background:var(--c);">1</div>
+      <div class="how-text"><h4>Elegí el servicio</h4><p>Buscá lo que necesitás abajo</p></div>
+    </div>
+    <div class="how-step">
+      <div class="how-num" style="background:var(--m);">2</div>
+      <div class="how-text"><h4>Consultá por WhatsApp</h4><p>Presupuesto al instante</p></div>
+    </div>
+    <div class="how-step">
+      <div class="how-num" style="background:var(--y);">3</div>
+      <div class="how-text"><h4>Confirmás y listo</h4><p>Retirás en 24 horas</p></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-head-left">
+        <h2>Nuestros servicios</h2>
+        <p>Consultá por WhatsApp y recibí tu presupuesto al instante</p>
+      </div>
+    </div>
+    <div class="accent-bar" style="background:var(--m);"></div>
+    <div class="imp-services-grid">
+      <div class="imp-card">
+        <div class="imp-card-img">📄</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Fotocopias</div>
+          <div class="imp-card-desc">B&N y color, simples y doble faz, cualquier tamaño</div>
+          <div class="imp-tags"><div class="imp-tag">A4</div><div class="imp-tag">A3</div><div class="imp-tag">Color</div><div class="imp-tag">Doble faz</div></div>
+          <button class="wa-btn">💬 Consultar</button>
+        </div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-card-img">🪪</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Tarjetas</div>
+          <div class="imp-card-desc">Personales y comerciales, con o sin plastificado</div>
+          <div class="imp-tags"><div class="imp-tag">Full color</div><div class="imp-tag">Mate</div><div class="imp-tag">Brillante</div></div>
+          <button class="wa-btn">💬 Consultar</button>
+        </div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-card-img">🖼️</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Plotter</div>
+          <div class="imp-card-desc">Impresión de gran formato para carteles y banners</div>
+          <div class="imp-tags"><div class="imp-tag">Vinil</div><div class="imp-tag">Lona</div><div class="imp-tag">Gran formato</div></div>
+          <button class="wa-btn">💬 Consultar</button>
+        </div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-card-img">✨</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Laminados</div>
+          <div class="imp-card-desc">Protección mate o brillante para tus impresiones</div>
+          <div class="imp-tags"><div class="imp-tag">Mate</div><div class="imp-tag">Brillante</div><div class="imp-tag">Fría</div></div>
+          <button class="wa-btn">💬 Consultar</button>
+        </div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-card-img">📁</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Carpetas</div>
+          <div class="imp-card-desc">Corporativas, troqueladas y personalizadas</div>
+          <div class="imp-tags"><div class="imp-tag">Troquelada</div><div class="imp-tag">Personalizada</div></div>
+          <button class="wa-btn">💬 Consultar</button>
+        </div>
+      </div>
+      <div class="imp-card">
+        <div class="imp-card-img">🔖</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Talonarios</div>
+          <div class="imp-card-desc">Remitos, recibos y formularios personalizados</div>
+          <div class="imp-tags"><div class="imp-tag">50 hojas</div><div class="imp-tag">100 hojas</div></div>
+          <button class="wa-btn">💬 Consultar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="imp-cta">
+    <div class="imp-cta-text">
+      <h3>¿No encontrás lo que buscás?</h3>
+      <p>Consultanos por cualquier tipo de impresión o servicio gráfico</p>
+    </div>
+    <div class="imp-cta-btns">
+      <button class="btn-wa">💬 Escribinos por WhatsApp</button>
+      <button class="btn-mail">✉️ impresioneslaroca@hotmail.com</button>
+    </div>
+  </div>
+
+  <div class="imp-info-row">
+    <div class="imp-info-card">
+      <div class="imp-info-icon">📍</div>
+      <div class="imp-info-title">3 Sucursales</div>
+      <div class="imp-info-text">Terrero · Rivera Indarte<br>Av. Rivadavia</div>
+    </div>
+    <div class="imp-info-card">
+      <div class="imp-info-icon">⏱️</div>
+      <div class="imp-info-title">Entrega en 24hs</div>
+      <div class="imp-info-text">Lun–Vie 9–20hs<br>Sáb 10–17hs</div>
+    </div>
+    <div class="imp-info-card">
+      <div class="imp-info-icon">💳</div>
+      <div class="imp-info-title">Formas de pago</div>
+      <div class="imp-info-text">Efectivo · Transferencia<br>Mercado Pago</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom">
+      <p>© 2026 La Roca · Librería e Imprenta · Buenos Aires</p>
+      <div class="cmyk-dots">
+        <div class="cdot" style="background:#00AEEF;"></div>
+        <div class="cdot" style="background:#EC008C;"></div>
+        <div class="cdot" style="background:#FFF200;"></div>
+        <div class="cdot" style="background:#333;"></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo(0, 0);
+
+    // Update nav active states
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.remove('active-c', 'active-m');
+    });
+    const navMap = { home: 'nav-home', libreria: 'nav-lib', imprenta: 'nav-imp' };
+    const colorMap = { home: 'active-c', libreria: 'active-c', imprenta: 'active-m' };
+    if (navMap[name]) {
+      document.getElementById(navMap[name]).classList.add(colorMap[name]);
+    }
+  }
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.closest('.lib-filters').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
