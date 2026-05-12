@@ -25,23 +25,19 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
 
-    /* PAGES */
     .page { display: none; }
     .page.active { display: block; }
 
-    /* CMYK BAR */
     .cmyk-bar { display: flex; height: 4px; width: 100%; position: sticky; top: 0; z-index: 200; }
     .cmyk-bar span { flex: 1; }
 
-    /* TOPBAR */
     .topbar { background: #000; padding: 7px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
     .topbar-left { display: flex; gap: 20px; align-items: center; }
     .topbar a { color: var(--muted); font-size: 11px; text-decoration: none; font-family: 'DM Mono', monospace; letter-spacing: 0.3px; transition: color 0.2s; }
     .topbar a:hover { color: var(--text); }
-    .topbar-right { display: flex; gap: 16px; }
-    .topbar-right a { color: var(--muted); font-size: 11px; font-family: 'DM Mono', monospace; }
+    .topbar-right { display: flex; gap: 14px; align-items: center; }
+    .topbar-sep { color: #2a2a2a; font-size: 11px; }
 
-    /* NAVBAR */
     .navbar { background: var(--bg2); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 68px; border-bottom: 1px solid var(--border); position: sticky; top: 4px; z-index: 100; }
     .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; }
     .logo-mark { display: flex; gap: 3px; align-items: center; }
@@ -61,7 +57,7 @@
     .cart-pill { background: var(--c); color: #000; font-size: 12px; padding: 7px 16px; border-radius: 20px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; font-family: 'DM Mono', monospace; }
     .cart-pill:hover { opacity: 0.85; }
 
-    /* ===================== HOME PAGE ===================== */
+    /* HOME */
     .hero { background: var(--bg); min-height: 88vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 40px; text-align: center; position: relative; overflow: hidden; }
     .hero::before { content: ''; position: absolute; top: -200px; left: -200px; width: 600px; height: 600px; background: radial-gradient(circle, #00AEEF08 0%, transparent 70%); pointer-events: none; }
     .hero::after { content: ''; position: absolute; bottom: -200px; right: -200px; width: 500px; height: 500px; background: radial-gradient(circle, #EC008C06 0%, transparent 70%); pointer-events: none; }
@@ -89,7 +85,6 @@
     .btn-c { background: var(--c); color: #000; }
     .btn-m { background: var(--m); color: white; }
 
-    /* FEATURES STRIP */
     .features { background: #000; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); }
     .feature { padding: 20px 24px; text-align: center; border-right: 1px solid var(--border); }
     .feature:last-child { border-right: none; }
@@ -97,7 +92,6 @@
     .feature-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
     .feature-text { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
 
-    /* SECTION */
     .section { padding: 52px 40px; }
     .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; }
     .section-head-left h2 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: white; letter-spacing: 1px; line-height: 1; }
@@ -106,7 +100,6 @@
     .section-head-right a:hover { color: var(--text); }
     .accent-bar { width: 40px; height: 3px; border-radius: 2px; margin-bottom: 28px; }
 
-    /* PRODUCTS GRID HOME */
     .home-products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .product-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: all 0.2s; cursor: pointer; }
     .product-card:hover { border-color: #00AEEF22; transform: translateY(-2px); }
@@ -122,16 +115,16 @@
     .add-btn { background: var(--c); color: #000; font-size: 11px; padding: 5px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; border: none; }
     .add-btn:hover { opacity: 0.8; }
 
-    /* SERVICES GRID HOME */
     .home-services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .service-card-home { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; transition: all 0.2s; }
+    .service-card-home { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; transition: all 0.2s; cursor: pointer; }
     .service-card-home:hover { border-color: #EC008C22; transform: translateY(-2px); }
     .service-icon-home { font-size: 28px; margin-bottom: 10px; }
     .service-name-home { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 10px; }
+    .btn-imp { display: inline-flex; align-items: center; gap: 5px; background: var(--m); color: white; font-size: 11px; padding: 6px 14px; border-radius: 20px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; border: none; font-family: 'DM Mono', monospace; }
+    .btn-imp:hover { opacity: 0.85; }
     .wa-btn { display: inline-flex; align-items: center; gap: 5px; background: #25D366; color: white; font-size: 11px; padding: 6px 14px; border-radius: 20px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; border: none; }
     .wa-btn:hover { opacity: 0.85; }
 
-    /* BANNER */
     .payment-banner { background: var(--bg3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 40px; display: flex; align-items: center; justify-content: space-between; }
     .payment-banner-text h3 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: white; letter-spacing: 1px; }
     .payment-banner-text p { font-size: 13px; color: var(--muted); margin-top: 4px; }
@@ -139,7 +132,6 @@
     .payment-pill { border: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 6px 14px; border-radius: 20px; font-family: 'DM Mono', monospace; }
     .payment-pill.highlight { border-color: #FFF20044; color: var(--y); }
 
-    /* FOOTER */
     footer { background: #000; border-top: 1px solid var(--border); padding: 40px 40px 20px; }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
     .footer-brand .logo-name { font-size: 32px; }
@@ -152,7 +144,7 @@
     .cmyk-dots { display: flex; gap: 5px; }
     .cdot { width: 7px; height: 7px; border-radius: 50%; }
 
-    /* ===================== LIBRERÍA PAGE ===================== */
+    /* LIBRERÍA */
     .lib-hero { background: #000; padding: 40px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
     .lib-hero::after { content: ''; position: absolute; right: -100px; top: -100px; width: 400px; height: 400px; background: radial-gradient(circle, #00AEEF08 0%, transparent 70%); pointer-events: none; }
     .lib-hero-text h1 { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: white; letter-spacing: 2px; line-height: 1; margin-bottom: 8px; }
@@ -185,13 +177,15 @@
     .shipping-strip { background: var(--bg3); border-top: 1px solid var(--border); padding: 12px 40px; display: flex; align-items: center; gap: 10px; }
     .shipping-strip span { font-size: 12px; color: #25D366; font-family: 'DM Mono', monospace; }
 
-    /* ===================== IMPRENTA PAGE ===================== */
+    /* IMPRENTA */
     .imp-hero { background: #000; padding: 40px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
     .imp-hero::after { content: ''; position: absolute; right: -100px; bottom: -100px; width: 400px; height: 400px; background: radial-gradient(circle, #EC008C06 0%, transparent 70%); pointer-events: none; }
     .imp-hero-text h1 { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: white; letter-spacing: 2px; line-height: 1; margin-bottom: 8px; }
     .imp-hero-text h1 span { color: var(--m); }
     .imp-hero-text p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .imp-badges { display: flex; gap: 8px; flex-wrap: wrap; }
     .imp-badge { border: 1px solid #EC008C44; color: var(--m); font-size: 12px; padding: 7px 16px; border-radius: 20px; display: inline-block; font-family: 'DM Mono', monospace; }
+    .imp-badge.plain { border-color: var(--border); color: var(--muted); }
     .imp-hero-icon { font-size: 80px; opacity: 0.2; }
     .how-strip { background: var(--bg3); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); }
     .how-step { padding: 20px 28px; display: flex; align-items: center; gap: 14px; border-right: 1px solid var(--border); }
@@ -204,10 +198,14 @@
     .imp-card:hover { border-color: #EC008C33; transform: translateY(-3px); box-shadow: 0 16px 40px #EC008C08; }
     .imp-card-img { height: 90px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 36px; }
     .imp-card-body { padding: 14px 16px; }
-    .imp-card-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
-    .imp-card-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+    .imp-card-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .imp-card-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
     .imp-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; }
     .imp-tag { background: var(--bg3); border: 1px solid var(--border); color: var(--muted); font-size: 10px; padding: 2px 8px; border-radius: 10px; font-family: 'DM Mono', monospace; }
+    .imp-desde { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; margin-bottom: 10px; }
+    .imp-desde strong { color: var(--m); font-size: 14px; }
+    .btn-configurar { width: 100%; background: var(--m); color: white; font-size: 13px; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; transition: opacity 0.2s; font-family: 'DM Sans', sans-serif; }
+    .btn-configurar:hover { opacity: 0.85; }
     .imp-cta { background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; margin: 0 40px 32px; }
     .imp-cta-text h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: white; letter-spacing: 1px; }
     .imp-cta-text p { font-size: 13px; color: var(--muted); margin-top: 4px; }
@@ -222,14 +220,103 @@
     .imp-info-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
     .imp-info-text { font-size: 12px; color: var(--muted); line-height: 1.6; font-family: 'DM Mono', monospace; }
 
-    /* ANIMATIONS */
+    /* MODAL CONFIGURADOR */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; width: 100%; max-width: 560px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px; }
+    .modal-icon { font-size: 32px; flex-shrink: 0; }
+    .modal-header-text { flex: 1; }
+    .modal-header-text h2 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: white; letter-spacing: 1px; line-height: 1; }
+    .modal-header-text p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .modal-close { background: var(--bg3); border: 1px solid var(--border); color: var(--muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+    .modal-close:hover { color: white; border-color: var(--muted); }
+    .modal-body { padding: 20px 24px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+    .opt-group { display: flex; flex-direction: column; gap: 8px; }
+    .opt-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; font-family: 'DM Mono', monospace; }
+    .opt-cards { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 13px; color: var(--muted); transition: all 0.2s; user-select: none; }
+    .opt-card:hover { border-color: #EC008C55; color: var(--text); }
+    .opt-card.sel { background: #EC008C18; border-color: var(--m); color: white; font-weight: 500; }
+    .opt-card.sel-c { background: #00AEEF18; border-color: var(--c); color: white; font-weight: 500; }
+    .qty-row { display: flex; align-items: center; gap: 12px; }
+    .qty-stepper { display: flex; align-items: center; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .qty-btn { background: var(--bg3); border: none; color: var(--text); width: 36px; height: 36px; font-size: 18px; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; }
+    .qty-btn:hover { background: var(--faint); }
+    .qty-input { width: 56px; height: 36px; background: var(--bg2); border: none; border-left: 1px solid var(--border); border-right: 1px solid var(--border); color: white; text-align: center; font-size: 14px; font-family: 'DM Mono', monospace; }
+    .qty-input:focus { outline: none; }
+    .text-input { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; color: var(--text); font-size: 13px; font-family: 'DM Sans', sans-serif; width: 100%; transition: border-color 0.2s; }
+    .text-input:focus { outline: none; border-color: #EC008C55; }
+    .upload-zone { border: 2px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
+    .upload-zone:hover, .upload-zone.has-file { border-color: #EC008C55; background: #EC008C08; }
+    .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .upload-zone-icon { font-size: 24px; margin-bottom: 6px; }
+    .upload-zone-text { font-size: 12px; color: var(--muted); }
+    .upload-zone-name { font-size: 12px; color: var(--m); margin-top: 4px; font-family: 'DM Mono', monospace; }
+    .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--bg); }
+    .modal-price-wrap { display: flex; flex-direction: column; }
+    .modal-price-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-family: 'DM Mono', monospace; }
+    .modal-price { font-size: 22px; color: var(--m); font-weight: 700; font-family: 'DM Mono', monospace; }
+    .btn-add-cart { background: var(--m); color: white; font-size: 14px; padding: 12px 28px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; transition: opacity 0.2s; flex-shrink: 0; }
+    .btn-add-cart:hover { opacity: 0.85; }
+
+    /* CART PANEL */
+    .cart-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 900; display: none; }
+    .cart-backdrop.open { display: block; }
+    .cart-panel { position: fixed; top: 0; right: -420px; width: 400px; height: 100vh; background: var(--bg2); border-left: 1px solid var(--border); z-index: 950; display: flex; flex-direction: column; transition: right 0.3s ease; }
+    .cart-panel.open { right: 0; }
+    .cart-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .cart-header h3 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: white; letter-spacing: 1px; }
+    .cart-header-close { background: var(--bg3); border: 1px solid var(--border); color: var(--muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .cart-header-close:hover { color: white; }
+    .cart-items-wrap { flex: 1; overflow-y: auto; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .cart-empty { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 13px; }
+    .cart-empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.3; }
+    .cart-item { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+    .cart-item-icon { font-size: 24px; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .cart-item-desc { font-size: 11px; color: var(--muted); line-height: 1.5; font-family: 'DM Mono', monospace; white-space: pre-wrap; }
+    .cart-item-price { font-size: 14px; color: var(--m); font-weight: 700; font-family: 'DM Mono', monospace; margin-top: 6px; }
+    .cart-item-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 16px; padding: 0; transition: color 0.2s; flex-shrink: 0; }
+    .cart-item-remove:hover { color: var(--m); }
+    .cart-footer { padding: 16px 24px; border-top: 1px solid var(--border); }
+    .cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .cart-total-label { font-size: 13px; color: var(--muted); }
+    .cart-total-val { font-size: 22px; color: white; font-weight: 700; font-family: 'DM Mono', monospace; }
+    .btn-checkout { width: 100%; background: var(--m); color: white; font-size: 15px; padding: 14px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; transition: opacity 0.2s; margin-bottom: 8px; }
+    .btn-checkout:hover { opacity: 0.85; }
+    .btn-wa-order { width: 100%; background: #25D366; color: white; font-size: 13px; padding: 11px; border-radius: 10px; font-weight: 600; cursor: pointer; border: none; transition: opacity 0.2s; }
+    .btn-wa-order:hover { opacity: 0.85; }
+
+    /* CHECKOUT MODAL */
+    .checkout-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1100; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+    .checkout-overlay.open { display: flex; }
+    .checkout-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; width: 100%; max-width: 480px; overflow: hidden; }
+    .checkout-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .checkout-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: white; letter-spacing: 1px; }
+    .checkout-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .pay-option { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: all 0.2s; }
+    .pay-option:hover { border-color: var(--m); background: #EC008C08; }
+    .pay-option-icon { font-size: 28px; flex-shrink: 0; }
+    .pay-option-text h4 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .pay-option-text p { font-size: 12px; color: var(--muted); }
+    .pay-option-arrow { margin-left: auto; color: var(--muted); font-size: 18px; }
+    .checkout-summary { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .checkout-summary span { font-size: 12px; color: var(--muted); }
+    .checkout-summary strong { font-size: 18px; color: var(--m); font-family: 'DM Mono', monospace; }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 30px; right: 30px; background: var(--bg2); border: 1px solid #25D36644; border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 10px; z-index: 2000; font-size: 13px; color: var(--text); transform: translateY(80px); opacity: 0; transition: all 0.3s; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-icon { font-size: 20px; }
+
     @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     .page.active .hero-eyebrow { animation: fadeUp 0.4s ease both; }
     .page.active .hero h1 { animation: fadeUp 0.5s ease 0.1s both; }
     .page.active .hero-sub { animation: fadeUp 0.5s ease 0.2s both; }
     .page.active .hero-cards { animation: fadeUp 0.5s ease 0.3s both; }
 
-    /* RESPONSIVE */
     @media (max-width: 768px) {
       .topbar, .payment-banner { display: none; }
       .navbar { padding: 0 20px; }
@@ -247,12 +334,13 @@
       .imp-cta-btns { align-items: center; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .lib-hero, .imp-hero { flex-direction: column; gap: 20px; padding: 32px 20px; }
+      .cart-panel { width: 100%; right: -100%; }
+      .modal-box { max-height: 95vh; }
     }
   </style>
 </head>
 <body>
 
-<!-- CMYK BAR (global) -->
 <div class="cmyk-bar">
   <span style="background:#00AEEF;"></span>
   <span style="background:#EC008C;"></span>
@@ -267,7 +355,11 @@
     <a href="mailto:impresioneslaroca@hotmail.com">impresioneslaroca@hotmail.com</a>
   </div>
   <div class="topbar-right">
-    <a href="#">Lunes–Viernes 9–20hs · Sábados 10–17hs</a>
+    <a href="#">Lun–Vie 9–20hs</a>
+    <span class="topbar-sep">|</span>
+    <a href="https://wa.me/541134143010" target="_blank">📱 Rivadavia: 11-3414-3010 · Sáb hasta 20hs</a>
+    <span class="topbar-sep">|</span>
+    <a href="#">Rivera / Terrero: Sáb 10–17hs</a>
   </div>
 </div>
 
@@ -289,13 +381,12 @@
     <a href="#" id="nav-lib" onclick="showPage('libreria'); return false;">Librería</a>
     <a href="#" id="nav-imp" onclick="showPage('imprenta'); return false;">Imprenta</a>
     <a href="#">Contacto</a>
-    <div class="cart-pill" onclick="showPage('libreria')">🛒 Carrito (0)</div>
+    <div class="cart-pill" id="cart-pill" onclick="openCart()">🛒 Carrito (<span id="cart-count">0</span>)</div>
   </div>
 </nav>
 
 <!-- ======================== HOME PAGE ======================== -->
 <div class="page active" id="page-home">
-
   <section class="hero">
     <div class="hero-eyebrow">Buenos Aires · 3 Sucursales · Desde 2009</div>
     <h1>
@@ -315,8 +406,8 @@
       <div class="hero-card imp" onclick="showPage('imprenta')">
         <span class="hero-card-icon">🖨️</span>
         <h2>Imprenta</h2>
-        <p>Fotocopias, tarjetas, plotter, laminados. Entrega en 24 horas en CABA.</p>
-        <div class="hero-card-btn btn-m">Ver servicios →</div>
+        <p>Configurá y pagá online. Fotocopias, tarjetas, plotter, sellos y más.</p>
+        <div class="hero-card-btn btn-m">Configurar y comprar →</div>
       </div>
     </div>
   </section>
@@ -392,32 +483,32 @@
   <section class="section" style="padding-top:0;">
     <div class="section-head">
       <div class="section-head-left">
-        <h2>Imprenta — Servicios</h2>
-        <p>Consultá por WhatsApp y recibí tu presupuesto</p>
+        <h2>Imprenta — Configurá y comprá</h2>
+        <p>Elegí tu producto, personalizalo y pagá online</p>
       </div>
       <div class="section-head-right"><a href="#" onclick="showPage('imprenta'); return false;">Ver todo →</a></div>
     </div>
     <div class="accent-bar" style="background:var(--m);"></div>
     <div class="home-services">
-      <div class="service-card-home">
+      <div class="service-card-home" onclick="showPage('imprenta'); setTimeout(()=>openModal('fotocopias'),200)">
         <div class="service-icon-home">📄</div>
         <div class="service-name-home">Fotocopias</div>
-        <button class="wa-btn">💬 Consultar</button>
+        <button class="btn-imp">🖨️ Configurar</button>
       </div>
-      <div class="service-card-home">
+      <div class="service-card-home" onclick="showPage('imprenta'); setTimeout(()=>openModal('tarjetas'),200)">
         <div class="service-icon-home">🪪</div>
         <div class="service-name-home">Tarjetas</div>
-        <button class="wa-btn">💬 Consultar</button>
+        <button class="btn-imp">🖨️ Configurar</button>
       </div>
-      <div class="service-card-home">
+      <div class="service-card-home" onclick="showPage('imprenta'); setTimeout(()=>openModal('plotter'),200)">
         <div class="service-icon-home">🖼️</div>
         <div class="service-name-home">Plotter</div>
-        <button class="wa-btn">💬 Consultar</button>
+        <button class="btn-imp">🖨️ Configurar</button>
       </div>
-      <div class="service-card-home">
-        <div class="service-icon-home">✨</div>
-        <div class="service-name-home">Laminados</div>
-        <button class="wa-btn">💬 Consultar</button>
+      <div class="service-card-home" onclick="showPage('imprenta'); setTimeout(()=>openModal('sellos'),200)">
+        <div class="service-icon-home">🔳</div>
+        <div class="service-name-home">Sellos</div>
+        <button class="btn-imp">🖨️ Configurar</button>
       </div>
     </div>
   </section>
@@ -449,15 +540,14 @@
       </div>
       <div class="footer-col">
         <h4>WhatsApp</h4>
-        <a href="#">11-6606-7511</a>
-        <a href="#">11-3043-1614</a>
-        <a href="#">11-3414-3010</a>
+        <a href="https://wa.me/541166067511" target="_blank">11-6606-7511</a>
+        <a href="https://wa.me/541130431614" target="_blank">11-3043-1614</a>
+        <a href="https://wa.me/541134143010" target="_blank">11-3414-3010 (Rivadavia)</a>
       </div>
       <div class="footer-col">
         <h4>Seguinos</h4>
         <a href="#">Instagram</a>
         <a href="#">Facebook</a>
-        <a href="#">X (Twitter)</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -474,14 +564,9 @@
 
 <!-- ======================== LIBRERÍA PAGE ======================== -->
 <div class="page" id="page-libreria">
-
   <div class="cmyk-bar" style="position:relative; top:0;">
-    <span style="background:#00AEEF; flex:1;"></span>
-    <span style="background:#EC008C; flex:1;"></span>
-    <span style="background:#FFF200; flex:1;"></span>
-    <span style="background:#111; flex:1;"></span>
+    <span style="background:#00AEEF; flex:1;"></span><span style="background:#EC008C; flex:1;"></span><span style="background:#FFF200; flex:1;"></span><span style="background:#111; flex:1;"></span>
   </div>
-
   <div class="lib-hero">
     <div class="lib-hero-text">
       <h1>Librería <span>La Roca</span></h1>
@@ -494,7 +579,6 @@
     </div>
     <div class="lib-hero-icon">📚</div>
   </div>
-
   <div class="lib-filters">
     <div class="filter-btn active">Todos</div>
     <div class="filter-btn">Útiles escolares</div>
@@ -504,7 +588,6 @@
     <div class="filter-btn">Papelería</div>
     <div class="filter-btn">Ofertas</div>
   </div>
-
   <div class="lib-main">
     <div class="lib-sidebar">
       <div class="sidebar-section">
@@ -528,85 +611,21 @@
         <div class="sidebar-item"><input type="checkbox" checked> Retiro en local</div>
       </div>
     </div>
-
     <div class="lib-products">
       <div class="lib-products-header">
-        <span>Mostrando 12 de 180 productos</span>
+        <span>Mostrando 9 de 180 productos</span>
         <select><option>Más vendidos</option><option>Menor precio</option><option>Mayor precio</option><option>Novedades</option></select>
       </div>
       <div class="lib-grid">
-        <div class="product-card">
-          <div class="product-thumb">📒<div class="product-badge badge-oferta">OFERTA</div></div>
-          <div class="product-body">
-            <div class="product-cat">Carpetas</div>
-            <div class="product-name">Carpeta N°3 con elástico</div>
-            <div class="product-foot"><div class="product-price">$2.500</div><button class="add-btn">+ Carrito</button></div>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-thumb">✏️</div>
-          <div class="product-body">
-            <div class="product-cat">Útiles</div>
-            <div class="product-name">Set lápices x12 colores</div>
-            <div class="product-foot"><div class="product-price">$1.800</div><button class="add-btn">+ Carrito</button></div>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-thumb">📐<div class="product-badge badge-nuevo">NUEVO</div></div>
-          <div class="product-body">
-            <div class="product-cat">Útiles</div>
-            <div class="product-name">Regla 30cm transparente</div>
-            <div class="product-foot"><div class="product-price">$950</div><button class="add-btn">+ Carrito</button></div>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-thumb">📔</div>
-          <div class="product-body">
-            <div class="product-cat">Libros</div>
-            <div class="product-name">Cuaderno tapa dura A4</div>
-            <div class="product-foot"><div class="product-price">$3.200</div><button class="add-btn">+ Carrito</button></div>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-thumb">🖊️</div>
-          <div class="product-body">
-            <div class="product-cat">Útiles</div>
-            <div class="product-name">Lapicera azul x10 unidades</div>
-            <div class="product-foot"><div class="product-price">$1.200</div><button class="add-btn">+ Carrito</button></div>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-thumb">🎨</div>
-          <div class="product-body">
-            <div class="product-cat">Arte</div>
-            <div class="product-name">Témperas escolares x6</div>
-            <div class="product-foot"><div class="product-price">$2.100</div><button class="add-btn">+ Carrito</button></div>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-thumb">📏<div class="product-badge badge-oferta">OFERTA</div></div>
-          <div class="product-body">
-            <div class="product-cat">Útiles</div>
-            <div class="product-name">Escuadra + cartabón set</div>
-            <div class="product-foot"><div class="product-price">$1.400</div><button class="add-btn">+ Carrito</button></div>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-thumb">🖌️</div>
-          <div class="product-body">
-            <div class="product-cat">Arte</div>
-            <div class="product-name">Pinceles escolares x5</div>
-            <div class="product-foot"><div class="product-price">$1.600</div><button class="add-btn">+ Carrito</button></div>
-          </div>
-        </div>
-        <div class="product-card">
-          <div class="product-thumb">📝</div>
-          <div class="product-body">
-            <div class="product-cat">Papelería</div>
-            <div class="product-name">Block de hojas A4 x100</div>
-            <div class="product-foot"><div class="product-price">$2.800</div><button class="add-btn">+ Carrito</button></div>
-          </div>
-        </div>
+        <div class="product-card"><div class="product-thumb">📒<div class="product-badge badge-oferta">OFERTA</div></div><div class="product-body"><div class="product-cat">Carpetas</div><div class="product-name">Carpeta N°3 con elástico</div><div class="product-foot"><div class="product-price">$2.500</div><button class="add-btn">+ Carrito</button></div></div></div>
+        <div class="product-card"><div class="product-thumb">✏️</div><div class="product-body"><div class="product-cat">Útiles</div><div class="product-name">Set lápices x12 colores</div><div class="product-foot"><div class="product-price">$1.800</div><button class="add-btn">+ Carrito</button></div></div></div>
+        <div class="product-card"><div class="product-thumb">📐<div class="product-badge badge-nuevo">NUEVO</div></div><div class="product-body"><div class="product-cat">Útiles</div><div class="product-name">Regla 30cm transparente</div><div class="product-foot"><div class="product-price">$950</div><button class="add-btn">+ Carrito</button></div></div></div>
+        <div class="product-card"><div class="product-thumb">📔</div><div class="product-body"><div class="product-cat">Libros</div><div class="product-name">Cuaderno tapa dura A4</div><div class="product-foot"><div class="product-price">$3.200</div><button class="add-btn">+ Carrito</button></div></div></div>
+        <div class="product-card"><div class="product-thumb">🖊️</div><div class="product-body"><div class="product-cat">Útiles</div><div class="product-name">Lapicera azul x10 unidades</div><div class="product-foot"><div class="product-price">$1.200</div><button class="add-btn">+ Carrito</button></div></div></div>
+        <div class="product-card"><div class="product-thumb">🎨</div><div class="product-body"><div class="product-cat">Arte</div><div class="product-name">Témperas escolares x6</div><div class="product-foot"><div class="product-price">$2.100</div><button class="add-btn">+ Carrito</button></div></div></div>
+        <div class="product-card"><div class="product-thumb">📏<div class="product-badge badge-oferta">OFERTA</div></div><div class="product-body"><div class="product-cat">Útiles</div><div class="product-name">Escuadra + cartabón set</div><div class="product-foot"><div class="product-price">$1.400</div><button class="add-btn">+ Carrito</button></div></div></div>
+        <div class="product-card"><div class="product-thumb">🖌️</div><div class="product-body"><div class="product-cat">Arte</div><div class="product-name">Pinceles escolares x5</div><div class="product-foot"><div class="product-price">$1.600</div><button class="add-btn">+ Carrito</button></div></div></div>
+        <div class="product-card"><div class="product-thumb">📝</div><div class="product-body"><div class="product-cat">Papelería</div><div class="product-name">Block de hojas A4 x100</div><div class="product-foot"><div class="product-price">$2.800</div><button class="add-btn">+ Carrito</button></div></div></div>
       </div>
       <div class="pagination">
         <div class="page-btn active">1</div>
@@ -617,39 +636,25 @@
       </div>
     </div>
   </div>
-
-  <div class="shipping-strip">
-    <span>🚚 Envíos a todo el país por Correo Argentino · Calculá el costo al finalizar tu compra</span>
-  </div>
-
-  <footer>
-    <div class="footer-bottom">
-      <p>© 2026 La Roca · Librería e Imprenta · Buenos Aires</p>
-      <div class="cmyk-dots">
-        <div class="cdot" style="background:#00AEEF;"></div>
-        <div class="cdot" style="background:#EC008C;"></div>
-        <div class="cdot" style="background:#FFF200;"></div>
-        <div class="cdot" style="background:#333;"></div>
-      </div>
-    </div>
-  </footer>
+  <div class="shipping-strip"><span>🚚 Envíos a todo el país por Correo Argentino · Calculá el costo al finalizar tu compra</span></div>
+  <footer><div class="footer-bottom"><p>© 2026 La Roca · Librería e Imprenta · Buenos Aires</p><div class="cmyk-dots"><div class="cdot" style="background:#00AEEF;"></div><div class="cdot" style="background:#EC008C;"></div><div class="cdot" style="background:#FFF200;"></div><div class="cdot" style="background:#333;"></div></div></div></footer>
 </div>
 
 <!-- ======================== IMPRENTA PAGE ======================== -->
 <div class="page" id="page-imprenta">
-
   <div class="cmyk-bar" style="position:relative; top:0;">
-    <span style="background:#00AEEF; flex:1;"></span>
-    <span style="background:#EC008C; flex:1;"></span>
-    <span style="background:#FFF200; flex:1;"></span>
-    <span style="background:#111; flex:1;"></span>
+    <span style="background:#00AEEF; flex:1;"></span><span style="background:#EC008C; flex:1;"></span><span style="background:#FFF200; flex:1;"></span><span style="background:#111; flex:1;"></span>
   </div>
 
   <div class="imp-hero">
     <div class="imp-hero-text">
       <h1>Imprenta <span>La Roca</span></h1>
-      <p>Fotocopias, tarjetas, plotter, laminados y mucho más. Entrega en 24hs en CABA.</p>
-      <div class="imp-badge">💬 Todos los pedidos se gestionan por WhatsApp</div>
+      <p>Configurá tu pedido online, pagá y retirá en 24/48hs en CABA.</p>
+      <div class="imp-badges">
+        <div class="imp-badge">🛒 Comprá online</div>
+        <div class="imp-badge plain">📍 Retiro en local</div>
+        <div class="imp-badge plain">💳 MP · Transferencia · Efectivo</div>
+      </div>
     </div>
     <div class="imp-hero-icon">🖨️</div>
   </div>
@@ -657,15 +662,15 @@
   <div class="how-strip">
     <div class="how-step">
       <div class="how-num" style="background:var(--c);">1</div>
-      <div class="how-text"><h4>Elegí el servicio</h4><p>Buscá lo que necesitás abajo</p></div>
+      <div class="how-text"><h4>Configurá tu pedido</h4><p>Elegí opciones y tamaño</p></div>
     </div>
     <div class="how-step">
       <div class="how-num" style="background:var(--m);">2</div>
-      <div class="how-text"><h4>Consultá por WhatsApp</h4><p>Presupuesto al instante</p></div>
+      <div class="how-text"><h4>Pagá online</h4><p>MP · Transferencia · Efectivo</p></div>
     </div>
     <div class="how-step">
       <div class="how-num" style="background:var(--y);">3</div>
-      <div class="how-text"><h4>Confirmás y listo</h4><p>Retirás en 24 horas</p></div>
+      <div class="how-text"><h4>Retirás en local</h4><p>Listo en 24/48 horas</p></div>
     </div>
   </div>
 
@@ -673,65 +678,111 @@
     <div class="section-head">
       <div class="section-head-left">
         <h2>Nuestros servicios</h2>
-        <p>Consultá por WhatsApp y recibí tu presupuesto al instante</p>
+        <p>Configurá, agregá al carrito y pagá directo desde acá</p>
       </div>
     </div>
     <div class="accent-bar" style="background:var(--m);"></div>
     <div class="imp-services-grid">
-      <div class="imp-card">
-        <div class="imp-card-img">📄</div>
-        <div class="imp-card-body">
-          <div class="imp-card-name">Fotocopias</div>
-          <div class="imp-card-desc">B&N y color, simples y doble faz, cualquier tamaño</div>
-          <div class="imp-tags"><div class="imp-tag">A4</div><div class="imp-tag">A3</div><div class="imp-tag">Color</div><div class="imp-tag">Doble faz</div></div>
-          <button class="wa-btn">💬 Consultar</button>
-        </div>
-      </div>
+
       <div class="imp-card">
         <div class="imp-card-img">🪪</div>
         <div class="imp-card-body">
           <div class="imp-card-name">Tarjetas</div>
-          <div class="imp-card-desc">Personales y comerciales, con o sin plastificado</div>
-          <div class="imp-tags"><div class="imp-tag">Full color</div><div class="imp-tag">Mate</div><div class="imp-tag">Brillante</div></div>
-          <button class="wa-btn">💬 Consultar</button>
+          <div class="imp-card-desc">Comerciales y personales. Con o sin laminado, frente y dorso.</div>
+          <div class="imp-tags"><div class="imp-tag">9x5cm</div><div class="imp-tag">Mate</div><div class="imp-tag">Brillante</div><div class="imp-tag">Frente y dorso</div></div>
+          <div class="imp-desde">Desde <strong>$9.500</strong> x50 un.</div>
+          <button class="btn-configurar" onclick="openModal('tarjetas')">🛒 Configurar y comprar</button>
         </div>
       </div>
+
+      <div class="imp-card">
+        <div class="imp-card-img">📄</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Fotocopias e Impresiones</div>
+          <div class="imp-card-desc">B&N o color, simples o doble faz, sueltas o anilladas.</div>
+          <div class="imp-tags"><div class="imp-tag">A4 / A3</div><div class="imp-tag">Color</div><div class="imp-tag">Doble faz</div><div class="imp-tag">Anillado</div></div>
+          <div class="imp-desde">Desde <strong>$55</strong> por copia</div>
+          <button class="btn-configurar" onclick="openModal('fotocopias')">🛒 Configurar y comprar</button>
+        </div>
+      </div>
+
       <div class="imp-card">
         <div class="imp-card-img">🖼️</div>
         <div class="imp-card-body">
-          <div class="imp-card-name">Plotter</div>
-          <div class="imp-card-desc">Impresión de gran formato para carteles y banners</div>
-          <div class="imp-tags"><div class="imp-tag">Vinil</div><div class="imp-tag">Lona</div><div class="imp-tag">Gran formato</div></div>
-          <button class="wa-btn">💬 Consultar</button>
+          <div class="imp-card-name">Plotter / Gran formato</div>
+          <div class="imp-card-desc">Carteles, banners y vinilos. Con o sin portabanner.</div>
+          <div class="imp-tags"><div class="imp-tag">Vinil</div><div class="imp-tag">Lona</div><div class="imp-tag">Portabanner</div></div>
+          <div class="imp-desde">Desde <strong>$4.500</strong> /m²</div>
+          <button class="btn-configurar" onclick="openModal('plotter')">🛒 Configurar y comprar</button>
         </div>
       </div>
+
       <div class="imp-card">
         <div class="imp-card-img">✨</div>
         <div class="imp-card-body">
           <div class="imp-card-name">Laminados</div>
-          <div class="imp-card-desc">Protección mate o brillante para tus impresiones</div>
-          <div class="imp-tags"><div class="imp-tag">Mate</div><div class="imp-tag">Brillante</div><div class="imp-tag">Fría</div></div>
-          <button class="wa-btn">💬 Consultar</button>
+          <div class="imp-card-desc">Protección mate o brillante para tus impresiones.</div>
+          <div class="imp-tags"><div class="imp-tag">Mate</div><div class="imp-tag">Brillante</div><div class="imp-tag">A4 / A3</div></div>
+          <div class="imp-desde">Desde <strong>$450</strong> por hoja A4</div>
+          <button class="btn-configurar" onclick="openModal('laminados')">🛒 Configurar y comprar</button>
         </div>
       </div>
-      <div class="imp-card">
-        <div class="imp-card-img">📁</div>
-        <div class="imp-card-body">
-          <div class="imp-card-name">Carpetas</div>
-          <div class="imp-card-desc">Corporativas, troqueladas y personalizadas</div>
-          <div class="imp-tags"><div class="imp-tag">Troquelada</div><div class="imp-tag">Personalizada</div></div>
-          <button class="wa-btn">💬 Consultar</button>
-        </div>
-      </div>
+
       <div class="imp-card">
         <div class="imp-card-img">🔖</div>
         <div class="imp-card-body">
           <div class="imp-card-name">Talonarios</div>
-          <div class="imp-card-desc">Remitos, recibos y formularios personalizados</div>
-          <div class="imp-tags"><div class="imp-tag">50 hojas</div><div class="imp-tag">100 hojas</div></div>
-          <button class="wa-btn">💬 Consultar</button>
+          <div class="imp-card-desc">Remitos, recibos y formularios. Subí tu diseño.</div>
+          <div class="imp-tags"><div class="imp-tag">A6 / A5 / A4</div><div class="imp-tag">50 / 100 hojas</div><div class="imp-tag">Numerados</div></div>
+          <div class="imp-desde">Desde <strong>$4.800</strong> por talonario</div>
+          <button class="btn-configurar" onclick="openModal('talonarios')">🛒 Configurar y comprar</button>
         </div>
       </div>
+
+      <div class="imp-card">
+        <div class="imp-card-img">📋</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Folletos</div>
+          <div class="imp-card-desc">Publicitarios y corporativos. B&N o full color, varios tamaños.</div>
+          <div class="imp-tags"><div class="imp-tag">10x15</div><div class="imp-tag">15x24</div><div class="imp-tag">A4</div><div class="imp-tag">Doble faz</div></div>
+          <div class="imp-desde">Desde <strong>$90</strong> por unidad</div>
+          <button class="btn-configurar" onclick="openModal('folletos')">🛒 Configurar y comprar</button>
+        </div>
+      </div>
+
+      <div class="imp-card">
+        <div class="imp-card-img">🔳</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Sellos</div>
+          <div class="imp-card-desc">Hasta 4 líneas de texto. Varios colores y tamaños.</div>
+          <div class="imp-tags"><div class="imp-tag">4 líneas</div><div class="imp-tag">Negro/Azul/Rojo</div><div class="imp-tag">Personalizado</div></div>
+          <div class="imp-desde">Desde <strong>$14.000</strong></div>
+          <button class="btn-configurar" onclick="openModal('sellos')">🛒 Configurar y comprar</button>
+        </div>
+      </div>
+
+      <div class="imp-card">
+        <div class="imp-card-img">📁</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Carpetas / Competos</div>
+          <div class="imp-card-desc">Corporativas con laminado y troquel. Subí tu diseño.</div>
+          <div class="imp-tags"><div class="imp-tag">A4 / Oficio</div><div class="imp-tag">Mate / Brillante</div><div class="imp-tag">Troquel</div></div>
+          <div class="imp-desde">Desde <strong>$22.000</strong> x10 un.</div>
+          <button class="btn-configurar" onclick="openModal('carpetas')">🛒 Configurar y comprar</button>
+        </div>
+      </div>
+
+      <div class="imp-card">
+        <div class="imp-card-img">📰</div>
+        <div class="imp-card-body">
+          <div class="imp-card-name">Afiches / Pósters</div>
+          <div class="imp-card-desc">Impresión full color en papel ilustración o fotográfico.</div>
+          <div class="imp-tags"><div class="imp-tag">A3 / A2 / A1</div><div class="imp-tag">Full color</div><div class="imp-tag">Alta resolución</div></div>
+          <div class="imp-desde">Desde <strong>$1.200</strong> A3</div>
+          <button class="btn-configurar" onclick="openModal('afiches')">🛒 Configurar y comprar</button>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -741,7 +792,7 @@
       <p>Consultanos por cualquier tipo de impresión o servicio gráfico</p>
     </div>
     <div class="imp-cta-btns">
-      <button class="btn-wa">💬 Escribinos por WhatsApp</button>
+      <button class="btn-wa" onclick="window.open('https://wa.me/541166067511','_blank')">💬 Escribinos por WhatsApp</button>
       <button class="btn-mail">✉️ impresioneslaroca@hotmail.com</button>
     </div>
   </div>
@@ -754,13 +805,13 @@
     </div>
     <div class="imp-info-card">
       <div class="imp-info-icon">⏱️</div>
-      <div class="imp-info-title">Entrega en 24hs</div>
-      <div class="imp-info-text">Lun–Vie 9–20hs<br>Sáb 10–17hs</div>
+      <div class="imp-info-title">Entrega en 24/48hs</div>
+      <div class="imp-info-text">Lun–Vie 9–20hs<br>Rivadavia: Sáb hasta 20hs</div>
     </div>
     <div class="imp-info-card">
       <div class="imp-info-icon">💳</div>
       <div class="imp-info-title">Formas de pago</div>
-      <div class="imp-info-text">Efectivo · Transferencia<br>Mercado Pago</div>
+      <div class="imp-info-text">Efectivo · Transferencia<br>Mercado Pago · Cuotas</div>
     </div>
   </div>
 
@@ -777,24 +828,555 @@
   </footer>
 </div>
 
+<!-- ======================== MODAL CONFIGURADOR ======================== -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-icon" id="modal-icon"></span>
+      <div class="modal-header-text">
+        <h2 id="modal-title"></h2>
+        <p id="modal-subtitle"></p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <div class="modal-price-wrap">
+        <div class="modal-price-label">Precio estimado</div>
+        <div class="modal-price" id="modal-price">$ —</div>
+      </div>
+      <button class="btn-add-cart" onclick="addToCart()">Agregar al pedido →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CART PANEL ======================== -->
+<div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h3>Tu pedido</h3>
+    <button class="cart-header-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items-wrap" id="cart-items-wrap">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Tu carrito está vacío.<br>Configurá un producto de imprenta.</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total estimado</span>
+      <span class="cart-total-val" id="cart-total-val">$0</span>
+    </div>
+    <button class="btn-checkout" onclick="openCheckout()">Ir al pago →</button>
+    <button class="btn-wa-order" onclick="sendWAOrder()">💬 Pedir por WhatsApp</button>
+  </div>
+</div>
+
+<!-- ======================== CHECKOUT MODAL ======================== -->
+<div class="checkout-overlay" id="checkout-overlay" onclick="closeCheckout()">
+  <div class="checkout-box" onclick="event.stopPropagation()">
+    <div class="checkout-header">
+      <h2>Elegí cómo pagar</h2>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="checkout-body">
+      <div class="pay-option" onclick="payMP()">
+        <div class="pay-option-icon">💳</div>
+        <div class="pay-option-text">
+          <h4>Mercado Pago</h4>
+          <p>Pagá online con tarjeta, en cuotas o desde tu cuenta MP</p>
+        </div>
+        <div class="pay-option-arrow">→</div>
+      </div>
+      <div class="pay-option" onclick="payTransfer()">
+        <div class="pay-option-icon">🏦</div>
+        <div class="pay-option-text">
+          <h4>Transferencia bancaria</h4>
+          <p>CBU / Alias — confirmación por WhatsApp</p>
+        </div>
+        <div class="pay-option-arrow">→</div>
+      </div>
+      <div class="pay-option" onclick="payEfectivo()">
+        <div class="pay-option-icon">💵</div>
+        <div class="pay-option-text">
+          <h4>Efectivo en local</h4>
+          <p>Pagás al retirar en cualquiera de nuestras sucursales</p>
+        </div>
+        <div class="pay-option-arrow">→</div>
+      </div>
+    </div>
+    <div class="checkout-summary">
+      <span>Total del pedido</span>
+      <strong id="checkout-total">$0</strong>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-msg">Producto agregado al pedido</span>
+</div>
+
 <script>
+  // ─── CART STATE ───────────────────────────────────────────────
+  let cart = [];
+  let modalCurrentProduct = null;
+  let modalCurrentFile = null;
+
+  // ─── PRODUCT DEFINITIONS ─────────────────────────────────────
+  const PRODUCTS = {
+    tarjetas: {
+      icon: '🪪',
+      name: 'Tarjetas',
+      subtitle: 'Personalizá tu tarjeta paso a paso',
+      fields: [
+        { id: 'medida', label: 'Medida', type: 'opts', options: ['9x5 cm (estándar)', '9x5.5 cm', '10x7 cm'], def: 0 },
+        { id: 'cantidad', label: 'Cantidad', type: 'opts', options: ['50 unidades', '100 unidades', '250 unidades', '500 unidades', '1000 unidades'], def: 1 },
+        { id: 'caras', label: 'Impresión', type: 'opts', options: ['Solo frente', 'Frente y dorso'], def: 0 },
+        { id: 'laminado', label: 'Laminado', type: 'opts', options: ['Sin laminado', 'Laminado mate', 'Laminado brillante'], def: 0 },
+        { id: 'archivo', label: 'Subir diseño (opcional)', type: 'file' },
+        { id: 'retiro', label: 'Retiro en sucursal', type: 'opts', options: ['Rivera Indarte', 'Av. Rivadavia', 'Terrero'], def: 0 }
+      ],
+      calcPrice: (vals) => {
+        const bases = [9500, 16000, 32000, 55000, 95000];
+        const cantIdx = ['50 unidades','100 unidades','250 unidades','500 unidades','1000 unidades'].indexOf(vals.cantidad);
+        let p = bases[cantIdx] || 16000;
+        if (vals.caras === 'Frente y dorso') p *= 1.6;
+        if (vals.laminado === 'Laminado mate') p += 4000;
+        if (vals.laminado === 'Laminado brillante') p += 5000;
+        return p;
+      }
+    },
+    fotocopias: {
+      icon: '📄',
+      name: 'Fotocopias e Impresiones',
+      subtitle: 'B&N o color, sueltas o anilladas',
+      fields: [
+        { id: 'color', label: 'Color', type: 'opts', options: ['Blanco y negro', 'Full color'], def: 0 },
+        { id: 'tamano', label: 'Tamaño', type: 'opts', options: ['A4', 'A3', 'A5'], def: 0 },
+        { id: 'caras', label: 'Caras', type: 'opts', options: ['Simple (1 cara)', 'Doble faz (2 caras)'], def: 0 },
+        { id: 'cantidad', label: 'Cantidad de páginas', type: 'qty', def: 10 },
+        { id: 'presentacion', label: 'Presentación', type: 'opts', options: ['Sueltas', 'Anilladas', 'Engrapadas'], def: 0 }
+      ],
+      calcPrice: (vals) => {
+        const precioUni = { 'Blanco y negro': { 'A4': 55, 'A3': 110, 'A5': 35 }, 'Full color': { 'A4': 220, 'A3': 440, 'A5': 130 } };
+        let p = (precioUni[vals.color] || precioUni['Blanco y negro'])[(vals.tamano || 'A4')] * (vals.cantidad || 10);
+        if (vals.caras === 'Doble faz (2 caras)') p *= 0.85;
+        if (vals.presentacion === 'Anilladas') p += 1500;
+        if (vals.presentacion === 'Engrapadas') p += 300;
+        return p;
+      }
+    },
+    plotter: {
+      icon: '🖼️',
+      name: 'Plotter / Gran formato',
+      subtitle: 'Vinil o lona, con o sin portabanner',
+      fields: [
+        { id: 'material', label: 'Material', type: 'opts', options: ['Vinil adhesivo', 'Lona'], def: 0 },
+        { id: 'ancho', label: 'Ancho (metros)', type: 'qty', def: 1, min: 0.5, step: 0.5 },
+        { id: 'alto', label: 'Alto (metros)', type: 'qty', def: 1, min: 0.5, step: 0.5 },
+        { id: 'portabanner', label: 'Accesorios', type: 'opts', options: ['Sin accesorios', 'Con portabanner simple', 'Con portabanner doble'], def: 0 },
+        { id: 'archivo', label: 'Subir archivo de diseño', type: 'file' }
+      ],
+      calcPrice: (vals) => {
+        const m2precio = vals.material === 'Lona' ? 7000 : 4500;
+        let m2 = (vals.ancho || 1) * (vals.alto || 1);
+        let p = m2 * m2precio;
+        if (vals.portabanner === 'Con portabanner simple') p += 9000;
+        if (vals.portabanner === 'Con portabanner doble') p += 15000;
+        return p;
+      }
+    },
+    laminados: {
+      icon: '✨',
+      name: 'Laminados',
+      subtitle: 'Mate o brillante para tus impresiones',
+      fields: [
+        { id: 'tipo', label: 'Tipo de laminado', type: 'opts', options: ['Mate', 'Brillante'], def: 0 },
+        { id: 'tamano', label: 'Tamaño', type: 'opts', options: ['A5', 'A4', 'A3', 'Personalizado'], def: 1 },
+        { id: 'cantidad', label: 'Cantidad de hojas', type: 'qty', def: 10 }
+      ],
+      calcPrice: (vals) => {
+        const precios = { 'Mate': { 'A5': 280, 'A4': 450, 'A3': 800, 'Personalizado': 600 }, 'Brillante': { 'A5': 350, 'A4': 600, 'A3': 1100, 'Personalizado': 750 } };
+        return (precios[vals.tipo] || precios['Mate'])[(vals.tamano || 'A4')] * (vals.cantidad || 10);
+      }
+    },
+    talonarios: {
+      icon: '🔖',
+      name: 'Talonarios',
+      subtitle: 'Remitos, recibos y formularios personalizados',
+      fields: [
+        { id: 'tamano', label: 'Tamaño', type: 'opts', options: ['A6 (10x14cm)', '14.5x10cm', 'A5 (15x21cm)', 'A4 (21x29cm)'], def: 0 },
+        { id: 'hojas', label: 'Hojas por talonario', type: 'opts', options: ['50 hojas', '100 hojas'], def: 0 },
+        { id: 'cantidad', label: 'Cantidad de talonarios', type: 'opts', options: ['1', '2', '3', '5', '10'], def: 0 },
+        { id: 'numerados', label: 'Numeración', type: 'opts', options: ['Sin numerar', 'Numerados'], def: 0 },
+        { id: 'archivo', label: 'Subir diseño', type: 'file' }
+      ],
+      calcPrice: (vals) => {
+        const base = { 'A6 (10x14cm)': 4800, '14.5x10cm': 5500, 'A5 (15x21cm)': 6500, 'A4 (21x29cm)': 9000 };
+        let precio = base[vals.tamano] || 4800;
+        if (vals.hojas === '100 hojas') precio *= 1.45;
+        if (vals.numerados === 'Numerados') precio += 500;
+        const cant = parseInt(vals.cantidad) || 1;
+        return precio * cant;
+      }
+    },
+    folletos: {
+      icon: '📋',
+      name: 'Folletos',
+      subtitle: 'Publicitarios y corporativos. Subí tu diseño.',
+      fields: [
+        { id: 'tamano', label: 'Tamaño', type: 'opts', options: ['10x15 cm', '15x24 cm', 'A4 (21x29cm)'], def: 0 },
+        { id: 'color', label: 'Impresión', type: 'opts', options: ['Blanco y negro', 'Full color'], def: 1 },
+        { id: 'caras', label: 'Caras', type: 'opts', options: ['Simple (1 cara)', 'Doble faz (2 caras)'], def: 0 },
+        { id: 'cantidad', label: 'Cantidad', type: 'opts', options: ['50 unidades', '100 unidades', '250 unidades', '500 unidades'], def: 1 },
+        { id: 'archivo', label: 'Subir diseño', type: 'file' }
+      ],
+      calcPrice: (vals) => {
+        const precios = {
+          'Blanco y negro': { '10x15 cm': 90, '15x24 cm': 150, 'A4 (21x29cm)': 200 },
+          'Full color': { '10x15 cm': 250, '15x24 cm': 420, 'A4 (21x29cm)': 580 }
+        };
+        const precioUni = (precios[vals.color] || precios['Full color'])[(vals.tamano || '10x15 cm')] || 250;
+        const cantMap = { '50 unidades': 50, '100 unidades': 100, '250 unidades': 250, '500 unidades': 500 };
+        const cant = cantMap[vals.cantidad] || 100;
+        let p = precioUni * cant;
+        if (vals.caras === 'Doble faz (2 caras)') p *= 1.7;
+        return p;
+      }
+    },
+    sellos: {
+      icon: '🔳',
+      name: 'Sellos',
+      subtitle: 'Hasta 4 líneas de texto, varios colores',
+      fields: [
+        { id: 'linea1', label: 'Línea 1', type: 'text', placeholder: 'Nombre o empresa...' },
+        { id: 'linea2', label: 'Línea 2', type: 'text', placeholder: 'Cargo o dirección...' },
+        { id: 'linea3', label: 'Línea 3 (opcional)', type: 'text', placeholder: 'Teléfono...' },
+        { id: 'linea4', label: 'Línea 4 (opcional)', type: 'text', placeholder: 'Email o web...' },
+        { id: 'color', label: 'Color de tinta', type: 'opts', options: ['Negro', 'Azul', 'Rojo', 'Verde'], def: 0 },
+        { id: 'tamano', label: 'Tamaño del sello', type: 'opts', options: ['Pequeño (30mm)', 'Mediano (45mm)', 'Grande (60mm)'], def: 1 }
+      ],
+      calcPrice: (vals) => {
+        const precios = { 'Pequeño (30mm)': 14000, 'Mediano (45mm)': 18000, 'Grande (60mm)': 24000 };
+        return precios[vals.tamano] || 18000;
+      }
+    },
+    carpetas: {
+      icon: '📁',
+      name: 'Carpetas / Competos',
+      subtitle: 'Corporativas con laminado y troquel',
+      fields: [
+        { id: 'tamano', label: 'Tamaño', type: 'opts', options: ['A4', 'Oficio'], def: 0 },
+        { id: 'cantidad', label: 'Cantidad', type: 'opts', options: ['10 unidades', '25 unidades', '50 unidades', '100 unidades'], def: 0 },
+        { id: 'caras', label: 'Tapas', type: 'opts', options: ['Solo tapa', 'Tapa y contratapa'], def: 0 },
+        { id: 'laminado', label: 'Laminado', type: 'opts', options: ['Sin laminado', 'Mate', 'Brillante'], def: 0 },
+        { id: 'troquel', label: 'Troquel', type: 'opts', options: ['Sin troquel', 'Con troquel'], def: 0 },
+        { id: 'archivo', label: 'Subir diseño', type: 'file' }
+      ],
+      calcPrice: (vals) => {
+        const bases = { '10 unidades': 22000, '25 unidades': 45000, '50 unidades': 80000, '100 unidades': 140000 };
+        let p = bases[vals.cantidad] || 22000;
+        if (vals.caras === 'Tapa y contratapa') p *= 1.5;
+        if (vals.laminado === 'Mate') p += 5000;
+        if (vals.laminado === 'Brillante') p += 6500;
+        if (vals.troquel === 'Con troquel') p += 8000;
+        return p;
+      }
+    },
+    afiches: {
+      icon: '📰',
+      name: 'Afiches / Pósters',
+      subtitle: 'Full color en papel ilustración o fotográfico',
+      fields: [
+        { id: 'tamano', label: 'Tamaño', type: 'opts', options: ['A3 (29x42cm)', 'A2 (42x59cm)', 'A1 (59x84cm)', 'A0 (84x119cm)'], def: 0 },
+        { id: 'papel', label: 'Tipo de papel', type: 'opts', options: ['Ilustración', 'Fotográfico brillante', 'Fotográfico mate'], def: 0 },
+        { id: 'cantidad', label: 'Cantidad', type: 'opts', options: ['1', '2', '5', '10', '25'], def: 0 },
+        { id: 'archivo', label: 'Subir diseño', type: 'file' }
+      ],
+      calcPrice: (vals) => {
+        const precios = { 'A3 (29x42cm)': 1200, 'A2 (42x59cm)': 2400, 'A1 (59x84cm)': 4800, 'A0 (84x119cm)': 9000 };
+        let p = precios[vals.tamano] || 1200;
+        if (vals.papel !== 'Ilustración') p *= 1.3;
+        const cantMap = { '1': 1, '2': 2, '5': 5, '10': 10, '25': 25 };
+        return p * (cantMap[vals.cantidad] || 1);
+      }
+    }
+  };
+
+  // ─── MODAL ────────────────────────────────────────────────────
+  let currentVals = {};
+
+  function openModal(productId) {
+    const p = PRODUCTS[productId];
+    if (!p) return;
+    modalCurrentProduct = productId;
+    modalCurrentFile = null;
+    currentVals = {};
+
+    document.getElementById('modal-icon').textContent = p.icon;
+    document.getElementById('modal-title').textContent = p.name;
+    document.getElementById('modal-subtitle').textContent = p.subtitle;
+
+    const body = document.getElementById('modal-body');
+    body.innerHTML = '';
+
+    p.fields.forEach(field => {
+      const group = document.createElement('div');
+      group.className = 'opt-group';
+
+      const label = document.createElement('div');
+      label.className = 'opt-label';
+      label.textContent = field.label;
+      group.appendChild(label);
+
+      if (field.type === 'opts') {
+        const cards = document.createElement('div');
+        cards.className = 'opt-cards';
+        field.options.forEach((opt, i) => {
+          const card = document.createElement('div');
+          card.className = 'opt-card' + (i === (field.def || 0) ? ' sel' : '');
+          card.textContent = opt;
+          if (i === (field.def || 0)) currentVals[field.id] = opt;
+          card.onclick = () => {
+            cards.querySelectorAll('.opt-card').forEach(c => c.classList.remove('sel'));
+            card.classList.add('sel');
+            currentVals[field.id] = opt;
+            updateModalPrice();
+          };
+          cards.appendChild(card);
+        });
+        group.appendChild(cards);
+
+      } else if (field.type === 'qty') {
+        const row = document.createElement('div');
+        row.className = 'qty-row';
+        const def = field.def || 1;
+        currentVals[field.id] = def;
+        const step = field.step || 1;
+        const min = field.min || 1;
+
+        const stepper = document.createElement('div');
+        stepper.className = 'qty-stepper';
+
+        const btnMinus = document.createElement('button');
+        btnMinus.className = 'qty-btn';
+        btnMinus.textContent = '−';
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.className = 'qty-input';
+        inp.value = def;
+        inp.min = min;
+        inp.step = step;
+        const btnPlus = document.createElement('button');
+        btnPlus.className = 'qty-btn';
+        btnPlus.textContent = '+';
+
+        btnMinus.onclick = () => { inp.value = Math.max(min, parseFloat(inp.value) - step); currentVals[field.id] = parseFloat(inp.value); updateModalPrice(); };
+        btnPlus.onclick = () => { inp.value = parseFloat(inp.value) + step; currentVals[field.id] = parseFloat(inp.value); updateModalPrice(); };
+        inp.oninput = () => { currentVals[field.id] = parseFloat(inp.value) || min; updateModalPrice(); };
+
+        stepper.appendChild(btnMinus);
+        stepper.appendChild(inp);
+        stepper.appendChild(btnPlus);
+        row.appendChild(stepper);
+
+        if (field.id === 'ancho' || field.id === 'alto') {
+          const lbl = document.createElement('span');
+          lbl.style.cssText = 'font-size:12px;color:var(--muted);font-family:"DM Mono",monospace;';
+          lbl.textContent = 'metros';
+          row.appendChild(lbl);
+        }
+
+        group.appendChild(row);
+
+      } else if (field.type === 'text') {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'text-input';
+        inp.placeholder = field.placeholder || '';
+        inp.oninput = () => { currentVals[field.id] = inp.value; };
+        group.appendChild(inp);
+
+      } else if (field.type === 'file') {
+        const zone = document.createElement('div');
+        zone.className = 'upload-zone';
+        zone.innerHTML = `<div class="upload-zone-icon">📎</div><div class="upload-zone-text">Hacé clic o arrastrá tu archivo de diseño</div><div class="upload-zone-name" id="fname-${field.id}"></div><input type="file" accept=".pdf,.ai,.psd,.png,.jpg,.jpeg,.svg,.eps">`;
+        zone.querySelector('input').onchange = (e) => {
+          const f = e.target.files[0];
+          if (f) {
+            modalCurrentFile = f;
+            currentVals[field.id] = f.name;
+            zone.classList.add('has-file');
+            document.getElementById('fname-' + field.id).textContent = '✓ ' + f.name;
+          }
+        };
+        group.appendChild(zone);
+      }
+
+      body.appendChild(group);
+    });
+
+    updateModalPrice();
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function updateModalPrice() {
+    const p = PRODUCTS[modalCurrentProduct];
+    if (!p) return;
+    try {
+      const price = p.calcPrice(currentVals);
+      document.getElementById('modal-price').textContent = '$' + Math.round(price).toLocaleString('es-AR');
+    } catch(e) {
+      document.getElementById('modal-price').textContent = '$ —';
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function addToCart() {
+    const p = PRODUCTS[modalCurrentProduct];
+    if (!p) return;
+
+    let price = 0;
+    try { price = Math.round(p.calcPrice(currentVals)); } catch(e) {}
+
+    const descLines = Object.entries(currentVals)
+      .filter(([k, v]) => v && k !== 'archivo')
+      .map(([k, v]) => v)
+      .join(' · ');
+
+    let fileNote = '';
+    if (modalCurrentFile) fileNote = '\n📎 Archivo: ' + modalCurrentFile.name + ' (envialo por WhatsApp al confirmar)';
+
+    cart.push({
+      id: Date.now(),
+      icon: p.icon,
+      name: p.name,
+      desc: descLines + fileNote,
+      price: price
+    });
+
+    updateCartUI();
+    closeModal();
+    showToast('✅', p.name + ' agregado al pedido');
+  }
+
+  // ─── CART ─────────────────────────────────────────────────────
+  function updateCartUI() {
+    const count = cart.length;
+    document.getElementById('cart-count').textContent = count;
+
+    const wrap = document.getElementById('cart-items-wrap');
+    if (count === 0) {
+      wrap.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Tu carrito está vacío.<br>Configurá un producto de imprenta.</p></div>';
+    } else {
+      wrap.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-icon">${item.icon}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-desc">${item.desc}</div>
+            <div class="cart-item-price">$${item.price.toLocaleString('es-AR')}</div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    document.getElementById('cart-total-val').textContent = '$' + total.toLocaleString('es-AR');
+    document.getElementById('checkout-total').textContent = '$' + total.toLocaleString('es-AR');
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    updateCartUI();
+  }
+
+  function openCart() {
+    document.getElementById('cart-panel').classList.add('open');
+    document.getElementById('cart-backdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cart-panel').classList.remove('open');
+    document.getElementById('cart-backdrop').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ─── CHECKOUT ─────────────────────────────────────────────────
+  function openCheckout() {
+    if (cart.length === 0) { showToast('⚠️', 'Agregá al menos un producto'); return; }
+    closeCart();
+    document.getElementById('checkout-overlay').classList.add('open');
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkout-overlay').classList.remove('open');
+  }
+
+  function payMP() {
+    // MP link placeholder — replace with real MP.me link
+    showToast('💳', 'Redirigiendo a Mercado Pago...');
+    setTimeout(() => window.open('https://mpago.la/laroca', '_blank'), 800);
+    closeCheckout();
+  }
+
+  function payTransfer() {
+    closeCheckout();
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    const msg = buildWAMessage() + '\n\n💳 *Quiero pagar por transferencia*\nTotal: $' + total.toLocaleString('es-AR');
+    window.open('https://wa.me/541166067511?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  function payEfectivo() {
+    closeCheckout();
+    const msg = buildWAMessage() + '\n\n💵 *Voy a pagar en efectivo al retirar*';
+    window.open('https://wa.me/541166067511?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  function buildWAMessage() {
+    const lines = cart.map((item, i) => `${i+1}. *${item.name}*\n   ${item.desc.replace(/\n/g, '\n   ')}\n   💰 $${item.price.toLocaleString('es-AR')}`).join('\n\n');
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    return `¡Hola La Roca! 👋 Quiero hacer un pedido:\n\n${lines}\n\n*Total: $${total.toLocaleString('es-AR')}*`;
+  }
+
+  function sendWAOrder() {
+    if (cart.length === 0) { showToast('⚠️', 'Agregá al menos un producto'); return; }
+    window.open('https://wa.me/541166067511?text=' + encodeURIComponent(buildWAMessage()), '_blank');
+  }
+
+  // ─── TOAST ────────────────────────────────────────────────────
+  let toastTimer;
+  function showToast(icon, msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast').querySelector('.toast-icon').textContent = icon;
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ─── PAGE NAV ─────────────────────────────────────────────────
   function showPage(name) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + name).classList.add('active');
     window.scrollTo(0, 0);
-
-    // Update nav active states
-    document.querySelectorAll('.nav-links a').forEach(a => {
-      a.classList.remove('active-c', 'active-m');
-    });
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-c', 'active-m'));
     const navMap = { home: 'nav-home', libreria: 'nav-lib', imprenta: 'nav-imp' };
     const colorMap = { home: 'active-c', libreria: 'active-c', imprenta: 'active-m' };
-    if (navMap[name]) {
-      document.getElementById(navMap[name]).classList.add(colorMap[name]);
-    }
+    if (navMap[name]) document.getElementById(navMap[name]).classList.add(colorMap[name]);
   }
 
-  // Filter buttons
+  // Filter buttons (librería)
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', function() {
       this.closest('.lib-filters').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
